@@ -56,33 +56,52 @@ const getCapitalBySigla = function(sigla){
         if(item.sigla == sigla){
             message.capital = item.capital
         }
+    
  })
 }
 
-// Retorna a lista de estados filtrando pela região
-// const getEstadosByRegiao = function(regiao){
-//     let message = {status: true, statuscode: 200, development: 'Kauan Antunes Lima', uf: regiao}
+//Retorna a lista de estados filtrando pela região
+const getEstadosByRegiao = function(regiao){
+    let message = {status: true, statuscode: 200, development: 'Kauan Antunes Lima', regiao: regiao, estados: []}
 
-//     dados.listaDeEstados.estados.forEach(function(item){
-//         if(item.regiao == regiao){
-//             message.
-//         }
-
-//     })
-// }
-
+    dados.listaDeEstados.estados.forEach(function (item) {
+        if(item.regiao == regiao){
+            uf =  item.nome
+            descricao = item.nome
+            message.estados.push({'uf': uf, 'descricao': descricao})
+        }
+    })
+    
+}
 // Retorna a lista de estados que formar a capital de um país, filtrando pelo Páís
 const getEstadoIsCapitalByCountry = function(pais){
+    let message = {status: true, statuscode: 200, development: 'Kauan Antunes Lima', capitais: []}
 
+    dados.listaDeEstados.estados.forEach(function (item){
+        if(item.capital == pais)
+            uf = item.sigla
+            descricao = item.nome
+            regiao = item.regiao
+            ano_inicio = number
+            ano_fim = number
+            message.capitais.push({
+                'uf': uf,
+                'descricao': descricao,
+                'regiao': regiao,
+                'ano_inicio': ano_inicio,
+                'ano_fim': ano_fim})
+    })
+return message
 }
-
+console.log(getEstadoIsCapitalByCountry('Brasil'))
 // Retorna as cidades existentes em um estado, filtrando pela sigla
 const getCidadesBySigla = function(sigla){
 
 }
-getCapitalBySigla('SP')
 module.exports = {
     getAllEstados,
+    getCapitalBySigla,
     getEstadoBySigla,
- 
+    getEstadosByRegiao,
+    getEstadoIsCapitalByCountry
 }
