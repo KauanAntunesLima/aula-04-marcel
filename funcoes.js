@@ -75,33 +75,61 @@ const getEstadosByRegiao = function(regiao){
 }
 // Retorna a lista de estados que formar a capital de um país, filtrando pelo Páís
 const getEstadoIsCapitalByCountry = function(pais){
+    let Nomepais = String(pais).toUpperCase()
+
     let message = {status: true, statuscode: 200, development: 'Kauan Antunes Lima', capitais: []}
 
-    dados.listaDeEstados.estados.forEach(function (item){
-        if(item.capital == pais)
-            uf = item.sigla
-            descricao = item.nome
-            regiao = item.regiao
-            ano_inicio = number
-            ano_fim = number
-            message.capitais.push({
-                'uf': uf,
-                'descricao': descricao,
-                'regiao': regiao,
-                'ano_inicio': ano_inicio,
-                'ano_fim': ano_fim})
-    })
-return message
-}
-console.log(getEstadoIsCapitalByCountry('Brasil'))
+        dados.listaDeEstados.estados.forEach(function(item){
+            if (item.capital_pais && item.capital_pais.ano_inicio){
+                let capitalInfo = {
+                    capital_atual: item.capital_pais.ano_fim === false,
+                    uf: item.sigla,
+                    descricao: item.nome,
+                    capital: item.capital, 
+                    regiao: item.regiao,
+                    capital_pais_ano_inicio: item.capital_pais.ano_inicio,  
+                    capital_pais_ano_termino: item.capital_pais.ano_fim
+                }
+
+                message.capitais.push(capitalInfo)
+                
+            }
+        })     
+
+    }
+
+
 // Retorna as cidades existentes em um estado, filtrando pela sigla
 const getCidadesBySigla = function(sigla){
 
-}
+if (item.sigla.toUpperCase() === sigla.toUpperCase()) {
+            message.status = true
+            message.statuscode = 200
+            message.uf = item.sigla
+            message.estado = item.nome
+
+            const nomesDasCidades = item.cidades.map(cidade => {
+             
+                return typeof cidade === 'string' ?cidade : cidade.nome
+            })
+
+            message.cidades = nomesDasCidades
+            message.quantidade_cidades = nomesDasCidades.length
+        }
+    }
+
+  if (message.uf.length > 0) {
+        return message
+    } else
+        return MESSAGE_ERROR 
+
+
+
 module.exports = {
     getAllEstados,
     getCapitalBySigla,
     getEstadoBySigla,
     getEstadosByRegiao,
-    getEstadoIsCapitalByCountry
+    getEstadoIsCapitalByCountry,
+    getCidadesBySigla
 }
